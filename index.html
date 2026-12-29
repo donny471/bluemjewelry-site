@@ -36,14 +36,18 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
 .hint{color:var(--muted);font-size:12px;letter-spacing:.04em;margin:14px 0 0}
 .zoom{display:block;cursor:zoom-in}
-#viewer{border:none;padding:0;background:transparent;max-width:none;width:auto}
+#viewer{border:none;padding:0;background:transparent;width:fit-content;max-width:none;margin:auto}
 #viewer::backdrop{background:rgba(20,17,14,.82)}
-#viewer figure{margin:0;background:#fff;border-radius:3px;overflow:hidden;max-width:min(92vw,600px)}
-#viewer img{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;background:#fff}
+#viewer figure{margin:0 auto;background:#fff;border-radius:3px;overflow:hidden;width:min(92vw,600px,calc(66vh*0.75))}
+#viewer .stage{display:block;max-height:66vh;overflow:auto;background:#fff;cursor:zoom-in;-webkit-overflow-scrolling:touch}
+#viewer.zoomed .stage{cursor:zoom-out}
+#viewer img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-drag:none}
+#viewer.zoomed img{width:240%;max-width:none}
 #viewer figcaption{padding:12px 14px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;align-items:flex-start;text-align:left}
 #viewer .cap{flex:1}
 #viewer #viewer-desc{display:block;margin-top:3px;font-size:12.5px;line-height:1.45}
 #viewer figcaption b{color:var(--ink);font-weight:500;letter-spacing:.02em}
+#viewer .tools{display:flex;gap:8px;flex:none}
 #viewer button{background:none;border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;flex:none}
 </style>
 </head>
@@ -52,7 +56,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
   <h1 class="brand">BLUEM JEWELRY</h1>
   <p class="sub">Handmade · One of a kind</p>
   <div class="rule"></div>
-  <p class="hint">Tap a photo for a closer look</p>
+  <p class="hint">Tap a photo to look closer — tap the enlarged photo to zoom in</p>
 </header>
 <main>
       <article class="card sold">
@@ -94,22 +98,42 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 </footer>
 <dialog id="viewer" aria-label="Piece close-up">
   <figure>
-    <img id="viewer-img" alt="">
-    <figcaption><div class="cap"><b id="viewer-name"></b><span id="viewer-desc"></span></div><button type="button" id="viewer-close">Close</button></figcaption>
+    <div class="stage" id="viewer-stage"><img id="viewer-img" alt=""></div>
+    <figcaption>
+      <div class="cap"><b id="viewer-name"></b><span id="viewer-desc"></span></div>
+      <div class="tools"><button type="button" id="viewer-zoom">Zoom in</button><button type="button" id="viewer-close">Close</button></div>
+    </figcaption>
   </figure>
 </dialog>
 <script>
 (function(){
-  var d=document.getElementById('viewer'), im=document.getElementById('viewer-img'), nm=document.getElementById('viewer-name'), ds=document.getElementById('viewer-desc');
+  var d=document.getElementById('viewer'), im=document.getElementById('viewer-img'), st=document.getElementById('viewer-stage'),
+      nm=document.getElementById('viewer-name'), ds=document.getElementById('viewer-desc'), zb=document.getElementById('viewer-zoom');
+  function setZoom(on, fx, fy){
+    d.classList.toggle('zoomed', !!on);
+    zb.textContent = on ? 'Zoom out' : 'Zoom in';
+    if(on){
+      st.scrollLeft = (fx==null?0.5:fx)*st.scrollWidth - st.clientWidth/2;
+      st.scrollTop  = (fy==null?0.5:fy)*st.scrollHeight - st.clientHeight/2;
+    } else { st.scrollLeft = 0; st.scrollTop = 0; }
+  }
   document.addEventListener('click', function(e){
     var a=e.target.closest('a.zoom'); if(!a) return;
     e.preventDefault();
     im.src=a.getAttribute('href'); im.alt=a.dataset.name||'';
     nm.textContent=(a.dataset.name||'')+' — $'+(a.dataset.price||'');
     ds.textContent=a.dataset.desc||'';
+    setZoom(false);
     if(d.showModal) d.showModal(); else location.href=a.getAttribute('href');
   });
+  im.addEventListener('click', function(e){
+    var on=!d.classList.contains('zoomed');
+    if(on){ var r=im.getBoundingClientRect(); setZoom(true, (e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height); }
+    else setZoom(false);
+  });
+  zb.addEventListener('click', function(){ setZoom(!d.classList.contains('zoomed')); });
   d.addEventListener('click', function(e){ if(e.target===d||e.target.id==='viewer-close') d.close(); });
+  d.addEventListener('close', function(){ setZoom(false); });
 })();
 </script>
 </body>
