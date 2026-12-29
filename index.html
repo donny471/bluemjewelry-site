@@ -11,7 +11,7 @@
 <meta property="og:title" content="BlueM Jewelry — handmade, one of a kind">
 <meta property="og:description" content="Handmade one-of-a-kind jewelry by Julissa. Each piece is unique.">
 <meta property="og:url" content="https://bluemjewelry.com/">
-<meta property="og:image" content="https://bluemjewelry.com/photos/jewel.jpg">
+<meta property="og:image" content="https://bluemjewelry.com/photos/naomi.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#211d19;--muted:#6c6359;--gold:#82652f;--line:#e7e0d4;--bg:#faf8f4;--card:#fff}
@@ -110,14 +110,14 @@ main.text{display:block;max-width:640px}
 </header>
 <div class="thanks" id="thanks" hidden><p>Thank you — your order is in. A receipt is on its way to your email, and we'll follow up about shipping or local pickup.</p></div>
 <main>
-      <article class="card sold">
-        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="$20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">Sold</span></div>
+      <article class="card">
+        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="$20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Naomi</h2>
           <p class="price">$20</p>
           <p class="ship">+ $8 shipping · free local pickup in Kilmarnock</p>
           <p class="desc">Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made.</p>
-          <span class="soldnote">Sold — one of a kind</span>
+          <button type="button" class="btn add" data-slug="naomi">Add to cart — $20</button><button type="button" class="alt buynow" data-slug="naomi">or buy Naomi now</button><p class="buymsg" role="status"></p>
         </div>
       </article>
       <article class="card">
@@ -163,7 +163,7 @@ main.text{display:block;max-width:640px}
 </dialog>
 <script>
 (function(){
-  var DATA={"jewel": {"name": "Jewel", "price": 20.0, "photo": "photos/jewel.jpg", "price_id": "price_1Us2zZAgCGlFQG2amDNq4ytm"}, "pearl": {"name": "Pearl", "price": 20.0, "photo": "photos/pearl.jpg", "price_id": "price_1Us2zaAgCGlFQG2abbp7EM3k"}}, ENDPOINT="https://bluem-jewelry-cart.donny471.workers.dev/", KEY='bluemjewelry_cart_v1', LAST='bluemjewelry_checkout_v1', EMAIL="bluemjewelry3@gmail.com";
+  var DATA={"naomi": {"name": "Naomi", "price": 20.0, "photo": "photos/naomi.jpg", "price_id": "price_1Us7NwAgCGlFQG2a785TI1tH"}, "jewel": {"name": "Jewel", "price": 20.0, "photo": "photos/jewel.jpg", "price_id": "price_1Us2zZAgCGlFQG2amDNq4ytm"}, "pearl": {"name": "Pearl", "price": 20.0, "photo": "photos/pearl.jpg", "price_id": "price_1Us2zaAgCGlFQG2abbp7EM3k"}}, ENDPOINT="https://bluem-jewelry-cart.donny471.workers.dev/", KEY='bluemjewelry_cart_v1', LAST='bluemjewelry_checkout_v1', EMAIL="bluemjewelry3@gmail.com";
   var d=document.getElementById('cart'), pill=document.getElementById('cart-open'), cnt=document.getElementById('cart-count'),
       list=document.getElementById('cart-items'), tot=document.getElementById('cart-total'), co=document.getElementById('cart-checkout'),
       msg=document.getElementById('cart-msg');
