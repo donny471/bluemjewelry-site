@@ -5,8 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlueM Jewelry — handmade, one of a kind</title>
 <meta name="description" content="Handmade one-of-a-kind jewelry by Julissa. Each piece is unique.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://bluemjewelry.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlueM Jewelry — handmade, one of a kind">
+<meta property="og:description" content="Handmade one-of-a-kind jewelry by Julissa. Each piece is unique.">
+<meta property="og:url" content="https://bluemjewelry.com/">
+<meta property="og:image" content="https://bluemjewelry.com/photos/jewel.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#211d19;--muted:#6c6359;--gold:#9c7b3d;--line:#e7e0d4;--bg:#faf8f4;--card:#fff}
+:root{--ink:#211d19;--muted:#6c6359;--gold:#82652f;--line:#e7e0d4;--bg:#faf8f4;--card:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -30,7 +38,7 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:24px;ma
 .btn{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;padding:13px 16px;border-radius:2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .btn:hover{background:var(--gold)}
 .soldnote{display:block;text-align:center;border:1px solid var(--line);color:var(--muted);padding:13px 16px;border-radius:2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-footer{text-align:center;padding:8px 20px 54px;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:8px 20px 90px;color:var(--muted);font-size:13px}
 footer p{margin:4px 0}
 footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
@@ -49,7 +57,10 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 #viewer .tools{display:flex;gap:8px;margin-top:11px}
 #viewer button{background:none;border:1px solid var(--line);border-radius:2px;padding:9px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;flex:1 1 0}
 .btn.add{border:none;cursor:pointer;font-family:inherit;width:100%}
-.alt{display:block;text-align:center;margin:10px 0 0;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.alt{display:block;width:100%;background:none;border:none;padding:10px 0 4px;text-align:center;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.alt[disabled]{opacity:.5;cursor:default}
+.buymsg{color:var(--ink);font-size:13px;line-height:1.45;text-align:center;margin:4px 0 0}
+.buymsg:empty{display:none}
 .alt:hover{color:var(--gold)}
 .cartpill{position:fixed;right:16px;bottom:16px;z-index:20;display:none;align-items:center;gap:9px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:13px 19px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(33,29,25,.22);font-family:inherit}
 .cartpill.on{display:inline-flex}
@@ -91,7 +102,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 <div class="thanks" id="thanks" hidden><p>Thank you — your order is in. A receipt is on its way to your email, and we'll follow up about shipping or local pickup.</p></div>
 <main>
       <article class="card sold">
-        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">Sold</span></div>
+        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="$20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">Sold</span></div>
         <div class="body">
           <h2>Naomi</h2>
           <p class="price">$20</p>
@@ -101,23 +112,23 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
         </div>
       </article>
       <article class="card">
-        <div class="photo"><a class="zoom" href="photos/jewel.jpg" data-name="Jewel" data-price="20" data-desc="Gold petal hooks hold a round pearl, then tiny gold beads run down a delicate chain to a bright faceted bead that sparkles as you move. One of a kind — only one made." title="View larger"><img src="photos/jewel.jpg" alt="Jewel — Pearl &amp; Sparkle Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
+        <div class="photo"><a class="zoom" href="photos/jewel.jpg" data-name="Jewel" data-price="$20" data-desc="Gold petal hooks hold a round pearl, then tiny gold beads run down a delicate chain to a bright faceted bead that sparkles as you move. One of a kind — only one made." title="View larger"><img src="photos/jewel.jpg" alt="Jewel — Pearl &amp; Sparkle Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Jewel</h2>
           <p class="price">$20</p>
           <p class="ship">+ $8 shipping · free local pickup in Kilmarnock</p>
           <p class="desc">Gold petal hooks hold a round pearl, then tiny gold beads run down a delicate chain to a bright faceted bead that sparkles as you move. One of a kind — only one made.</p>
-          <button type="button" class="btn add" data-slug="jewel">Add to cart — $20</button><a class="alt" href="https://buy.stripe.com/cNi14m3GE8gO2qW1gcgUM00" target="_blank" rel="noopener">or buy Jewel now</a>
+          <button type="button" class="btn add" data-slug="jewel">Add to cart — $20</button><button type="button" class="alt buynow" data-slug="jewel">or buy Jewel now</button><p class="buymsg" role="status"></p>
         </div>
       </article>
       <article class="card">
-        <div class="photo"><a class="zoom" href="photos/pearl.jpg" data-name="Pearl" data-price="20" data-desc="Gold petal hooks with a single white pearl up top, and a longer chain ending in a slim baroque pearl. Two pearls, no two exactly alike. One of a kind — only one made." title="View larger"><img src="photos/pearl.jpg" alt="Pearl — Baroque Pearl Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
+        <div class="photo"><a class="zoom" href="photos/pearl.jpg" data-name="Pearl" data-price="$20" data-desc="Gold petal hooks with a single white pearl up top, and a longer chain ending in a slim baroque pearl. Two pearls, no two exactly alike. One of a kind — only one made." title="View larger"><img src="photos/pearl.jpg" alt="Pearl — Baroque Pearl Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Pearl</h2>
           <p class="price">$20</p>
           <p class="ship">+ $8 shipping · free local pickup in Kilmarnock</p>
           <p class="desc">Gold petal hooks with a single white pearl up top, and a longer chain ending in a slim baroque pearl. Two pearls, no two exactly alike. One of a kind — only one made.</p>
-          <button type="button" class="btn add" data-slug="pearl">Add to cart — $20</button><a class="alt" href="https://buy.stripe.com/5kQ00icdaeFcaXs8IEgUM01" target="_blank" rel="noopener">or buy Pearl now</a>
+          <button type="button" class="btn add" data-slug="pearl">Add to cart — $20</button><button type="button" class="alt buynow" data-slug="pearl">or buy Pearl now</button><p class="buymsg" role="status"></p>
         </div>
       </article>
     </main>
@@ -136,13 +147,13 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
       <div class="tot"><span>Subtotal</span><b id="cart-total">$0</b></div>
       <p class="note">Shipping is chosen at checkout — $8 USPS Ground Advantage, or free local pickup in Kilmarnock. Sales tax is calculated at checkout.</p>
       <button type="button" class="co" id="cart-checkout">Checkout</button>
-      <p class="cmsg" id="cart-msg"></p>
+      <p class="cmsg" id="cart-msg" role="status"></p>
     </div>
   </div>
 </dialog>
 <script>
 (function(){
-  var DATA={"jewel": {"name": "Jewel", "price": 20.0, "photo": "photos/jewel.jpg", "price_id": "price_1Us2zZAgCGlFQG2amDNq4ytm"}, "pearl": {"name": "Pearl", "price": 20.0, "photo": "photos/pearl.jpg", "price_id": "price_1Us2zaAgCGlFQG2abbp7EM3k"}}, ENDPOINT="https://bluem-jewelry-cart.donny471.workers.dev/", KEY='bluemjewelry_cart_v1';
+  var DATA={"jewel": {"name": "Jewel", "price": 20.0, "photo": "photos/jewel.jpg", "price_id": "price_1Us2zZAgCGlFQG2amDNq4ytm"}, "pearl": {"name": "Pearl", "price": 20.0, "photo": "photos/pearl.jpg", "price_id": "price_1Us2zaAgCGlFQG2abbp7EM3k"}}, ENDPOINT="https://bluem-jewelry-cart.donny471.workers.dev/", KEY='bluemjewelry_cart_v1', LAST='bluemjewelry_checkout_v1', EMAIL="bluemjewelry3@gmail.com";
   var d=document.getElementById('cart'), pill=document.getElementById('cart-open'), cnt=document.getElementById('cart-count'),
       list=document.getElementById('cart-items'), tot=document.getElementById('cart-total'), co=document.getElementById('cart-checkout'),
       msg=document.getElementById('cart-msg');
@@ -150,13 +161,23 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
   try{ items=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ items=[]; }
   if(!(items instanceof Array)) items=[];
   items=items.filter(function(s,i){ return DATA[s] && items.indexOf(s)===i; });
-  if(/[?&]paid=1/.test(location.search)){
-    items=[]; try{ localStorage.setItem(KEY,'[]'); }catch(e){}
-    var th=document.getElementById('thanks'); if(th) th.hidden=false;
-    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  function get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function put(k,v){ try{ if(v) localStorage.setItem(k,v); else localStorage.removeItem(k); }catch(e){} }
+  var q=new URLSearchParams(location.search), paid=q.get('paid');
+  if(paid){                               // back from Stripe: only thank buyers Stripe says have paid
+    fetch(ENDPOINT+'?session='+encodeURIComponent(paid)).then(function(r){ return r.json(); }).then(function(j){
+      if(!j || !j.paid) return;
+      items=[]; put(LAST,''); save(); render();
+      document.getElementById('thanks').hidden=false; window.scrollTo(0,0);
+    }).catch(function(){});
   }
+  if(q.get('canceled') && get(LAST)){     // backed out: let the pieces go right away
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({release:get(LAST)})})
+      .then(function(r){ if(r.ok) put(LAST,''); }).catch(function(){});
+  }
+  if(paid || q.get('canceled')){ try{ history.replaceState(null,'',location.pathname); }catch(e){} }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(items)); }catch(e){} }
-  function money(n){ return '$'+n; }
+  function money(n){ n=Number(n); return '$'+(n%1 ? n.toFixed(2) : n); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function total(){ return items.reduce(function(t,s){ return t+Number(DATA[s].price||0); },0); }
   function render(){
@@ -170,8 +191,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
     list.innerHTML=items.map(function(s){ var p=DATA[s];
       return '<div class="ci"><img src="'+esc(p.photo)+'" alt=""><div class="cn">'+esc(p.name)+'<div class="cp">'+money(p.price)+'</div></div><button type="button" class="rem" data-slug="'+esc(s)+'">Remove</button></div>';
     }).join('');
-    co.disabled=!ENDPOINT;
-    co.textContent=ENDPOINT ? ('Checkout — '+money(total())) : 'Online checkout coming soon';
+    co.disabled=false; co.textContent='Checkout — '+money(total());
   }
   function add(slug){
     if(!DATA[slug]) return;
@@ -188,14 +208,34 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
     if(e.target.closest('#cart-open')){ if(d.showModal) d.showModal(); return; }
     if(e.target===d || e.target.id==='cart-close'){ d.close(); return; }
   });
-  co.addEventListener('click', function(){
-    if(!ENDPOINT || !items.length) return;
-    co.disabled=true; msg.textContent='Opening secure checkout…';
+  function names(slugs){ return slugs.map(function(s){ return DATA[s] ? DATA[s].name : s; }).join(' and '); }
+  function checkout(slugs, btn, out){
+    btn.disabled=true; out.textContent='Opening secure checkout…';
     fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({items:items.map(function(s){ return {slug:s, price:DATA[s].price_id}; })})})
+      body:JSON.stringify({items:slugs.map(function(s){ return {slug:s, price:DATA[s].price_id}; }), previous:get(LAST)||undefined})})
       .then(function(r){ return r.json(); })
-      .then(function(j){ if(j && j.url){ location.href=j.url; } else { throw new Error((j && j.error) || 'no url'); } })
-      .catch(function(){ co.disabled=false; msg.textContent='Checkout is unavailable right now — use the “buy now” link on a piece, or email bluemjewelry3@gmail.com.'; });
+      .then(function(j){
+        if(j && j.url){ put(LAST, j.id); location.href=j.url; return; }
+        btn.disabled=false;
+        if(j && j.error==='held'){
+          out.textContent='Someone is checking out with '+names(j.slugs)+' right now. If they don’t finish, it frees up within about 30 minutes.';
+        } else if(j && j.error==='sold'){
+          var n=names(j.slugs);
+          items=items.filter(function(s){ return j.slugs.indexOf(s)<0; }); save(); render();
+          out.textContent='Sorry, '+n+' just sold.'+(btn===co && items.length ? ' You can still check out with the rest.' : '');
+        } else throw new Error('checkout');
+      })
+      .catch(function(){ btn.disabled=false; out.textContent='Checkout is unavailable right now. Please try again in a minute, or email '+EMAIL+'.'; });
+  }
+  co.addEventListener('click', function(){ if(items.length) checkout(items.slice(), co, msg); });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('button.buynow');
+    if(b) checkout([b.dataset.slug], b, b.nextElementSibling);
+  });
+  window.addEventListener('pageshow', function(e){   // browser Back from Stripe restores the page mid-click
+    if(!e.persisted) return;
+    document.querySelectorAll('.buynow').forEach(function(b){ b.disabled=false; b.nextElementSibling.textContent=''; });
+    msg.textContent=''; render();
   });
   render();
 })();
@@ -225,7 +265,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
     var a=e.target.closest('a.zoom'); if(!a) return;
     e.preventDefault();
     im.src=a.getAttribute('href'); im.alt=a.dataset.name||'';
-    nm.textContent=(a.dataset.name||'')+' — $'+(a.dataset.price||'');
+    nm.textContent=(a.dataset.name||'')+' — '+(a.dataset.price||'');
     ds.textContent=a.dataset.desc||'';
     setZoom(false);
     if(d.showModal) d.showModal(); else location.href=a.getAttribute('href');
