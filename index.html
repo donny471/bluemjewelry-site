@@ -34,6 +34,15 @@ footer{text-align:center;padding:8px 20px 54px;color:var(--muted);font-size:13px
 footer p{margin:4px 0}
 footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+.hint{color:var(--muted);font-size:12px;letter-spacing:.04em;margin:14px 0 0}
+.zoom{display:block;cursor:zoom-in}
+#viewer{border:none;padding:0;background:transparent;max-width:none;width:auto}
+#viewer::backdrop{background:rgba(20,17,14,.82)}
+#viewer figure{margin:0;background:#fff;border-radius:3px;overflow:hidden;max-width:min(92vw,600px)}
+#viewer img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff}
+#viewer figcaption{padding:12px 14px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;align-items:center}
+#viewer figcaption b{color:var(--ink);font-weight:500;letter-spacing:.02em}
+#viewer button{background:none;border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -41,10 +50,11 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
   <h1 class="brand">BLUEM JEWELRY</h1>
   <p class="sub">Handmade · One of a kind</p>
   <div class="rule"></div>
+  <p class="hint">Tap a photo for a closer look</p>
 </header>
 <main>
       <article class="card sold">
-        <div class="photo"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"><span class="badge">Sold</span></div>
+        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="$20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">Sold</span></div>
         <div class="body">
           <h2>Naomi</h2>
           <p class="price">$20</p>
@@ -54,7 +64,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
         </div>
       </article>
       <article class="card">
-        <div class="photo"><img src="photos/jewel.jpg" alt="Jewel — Pearl &amp; Sparkle Chain Earrings" loading="lazy"><span class="badge">One of a kind</span></div>
+        <div class="photo"><a class="zoom" href="photos/jewel.jpg" data-name="Jewel" data-price="$20" data-desc="Gold petal hooks hold a round pearl, then tiny gold beads run down a delicate chain to a bright faceted bead that sparkles as you move. One of a kind — only one made." title="View larger"><img src="photos/jewel.jpg" alt="Jewel — Pearl &amp; Sparkle Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Jewel</h2>
           <p class="price">$20</p>
@@ -64,7 +74,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
         </div>
       </article>
       <article class="card">
-        <div class="photo"><img src="photos/pearl.jpg" alt="Pearl — Baroque Pearl Chain Earrings" loading="lazy"><span class="badge">One of a kind</span></div>
+        <div class="photo"><a class="zoom" href="photos/pearl.jpg" data-name="Pearl" data-price="$20" data-desc="Gold petal hooks with a single white pearl up top, and a longer chain ending in a slim baroque pearl. Two pearls, no two exactly alike. One of a kind — only one made." title="View larger"><img src="photos/pearl.jpg" alt="Pearl — Baroque Pearl Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Pearl</h2>
           <p class="price">$20</p>
@@ -80,5 +90,25 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
   <p>Made by hand in Virginia.</p>
   <p>Questions? <a href="mailto:bluemjewelry3@gmail.com">bluemjewelry3@gmail.com</a></p>
 </footer>
+<dialog id="viewer" aria-label="Piece close-up">
+  <figure>
+    <img id="viewer-img" alt="">
+    <figcaption><span><b id="viewer-name"></b><span id="viewer-desc"></span></span><button type="button" id="viewer-close">Close</button></figcaption>
+  </figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('viewer'), im=document.getElementById('viewer-img'), nm=document.getElementById('viewer-name'), ds=document.getElementById('viewer-desc');
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('a.zoom'); if(!a) return;
+    e.preventDefault();
+    im.src=a.getAttribute('href'); im.alt=a.dataset.name||'';
+    nm.textContent=(a.dataset.name||'')+' — $'+(a.dataset.price||'');
+    ds.textContent=a.dataset.desc?' · '+a.dataset.desc:'';
+    if(d.showModal) d.showModal(); else location.href=a.getAttribute('href');
+  });
+  d.addEventListener('click', function(e){ if(e.target===d||e.target.id==='viewer-close') d.close(); });
+})();
+</script>
 </body>
 </html>
