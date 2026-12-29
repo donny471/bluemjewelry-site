@@ -40,7 +40,9 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 #viewer::backdrop{background:rgba(20,17,14,.82)}
 #viewer figure{margin:0;background:#fff;border-radius:3px;overflow:hidden;max-width:min(92vw,600px)}
 #viewer img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff}
-#viewer figcaption{padding:12px 14px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;align-items:center}
+#viewer figcaption{padding:12px 14px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;align-items:flex-start;text-align:left}
+#viewer .cap{flex:1}
+#viewer #viewer-desc{display:block;margin-top:3px;font-size:12.5px;line-height:1.45}
 #viewer figcaption b{color:var(--ink);font-weight:500;letter-spacing:.02em}
 #viewer button{background:none;border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;flex:none}
 </style>
@@ -54,7 +56,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 </header>
 <main>
       <article class="card sold">
-        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="$20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">Sold</span></div>
+        <div class="photo"><a class="zoom" href="photos/naomi.jpg" data-name="Naomi" data-price="20" data-desc="Gold petal hooks catch the light behind a single round pearl. A neat stack of flat gold beads sits above two fine chain strands that sway below. One of a kind — only one made." title="View larger"><img src="photos/naomi.jpg" alt="Naomi — Gold &amp; Pearl Chain Drop Earrings" loading="lazy"></a><span class="badge">Sold</span></div>
         <div class="body">
           <h2>Naomi</h2>
           <p class="price">$20</p>
@@ -64,7 +66,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
         </div>
       </article>
       <article class="card">
-        <div class="photo"><a class="zoom" href="photos/jewel.jpg" data-name="Jewel" data-price="$20" data-desc="Gold petal hooks hold a round pearl, then tiny gold beads run down a delicate chain to a bright faceted bead that sparkles as you move. One of a kind — only one made." title="View larger"><img src="photos/jewel.jpg" alt="Jewel — Pearl &amp; Sparkle Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
+        <div class="photo"><a class="zoom" href="photos/jewel.jpg" data-name="Jewel" data-price="20" data-desc="Gold petal hooks hold a round pearl, then tiny gold beads run down a delicate chain to a bright faceted bead that sparkles as you move. One of a kind — only one made." title="View larger"><img src="photos/jewel.jpg" alt="Jewel — Pearl &amp; Sparkle Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Jewel</h2>
           <p class="price">$20</p>
@@ -74,7 +76,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
         </div>
       </article>
       <article class="card">
-        <div class="photo"><a class="zoom" href="photos/pearl.jpg" data-name="Pearl" data-price="$20" data-desc="Gold petal hooks with a single white pearl up top, and a longer chain ending in a slim baroque pearl. Two pearls, no two exactly alike. One of a kind — only one made." title="View larger"><img src="photos/pearl.jpg" alt="Pearl — Baroque Pearl Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
+        <div class="photo"><a class="zoom" href="photos/pearl.jpg" data-name="Pearl" data-price="20" data-desc="Gold petal hooks with a single white pearl up top, and a longer chain ending in a slim baroque pearl. Two pearls, no two exactly alike. One of a kind — only one made." title="View larger"><img src="photos/pearl.jpg" alt="Pearl — Baroque Pearl Chain Earrings" loading="lazy"></a><span class="badge">One of a kind</span></div>
         <div class="body">
           <h2>Pearl</h2>
           <p class="price">$20</p>
@@ -93,7 +95,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
 <dialog id="viewer" aria-label="Piece close-up">
   <figure>
     <img id="viewer-img" alt="">
-    <figcaption><span><b id="viewer-name"></b><span id="viewer-desc"></span></span><button type="button" id="viewer-close">Close</button></figcaption>
+    <figcaption><div class="cap"><b id="viewer-name"></b><span id="viewer-desc"></span></div><button type="button" id="viewer-close">Close</button></figcaption>
   </figure>
 </dialog>
 <script>
@@ -104,7 +106,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
     e.preventDefault();
     im.src=a.getAttribute('href'); im.alt=a.dataset.name||'';
     nm.textContent=(a.dataset.name||'')+' — $'+(a.dataset.price||'');
-    ds.textContent=a.dataset.desc?' · '+a.dataset.desc:'';
+    ds.textContent=a.dataset.desc||'';
     if(d.showModal) d.showModal(); else location.href=a.getAttribute('href');
   });
   d.addEventListener('click', function(e){ if(e.target===d||e.target.id==='viewer-close') d.close(); });
