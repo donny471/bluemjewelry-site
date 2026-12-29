@@ -41,6 +41,15 @@ h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:24px;ma
 footer{text-align:center;padding:8px 20px 90px;color:var(--muted);font-size:13px}
 footer p{margin:4px 0}
 footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.home{text-decoration:none}
+main.text{display:block;max-width:640px}
+.text h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;margin:0 0 14px}
+.text h2{font-size:20px;margin:28px 0 6px}
+.text p,.text ul{margin:0 0 12px}
+.text ul{padding-left:20px}
+.text li{margin:0 0 8px}
+.text a{color:var(--gold)}
+.text .updated{color:var(--muted);font-size:13px;margin-top:30px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
 .hint{color:var(--muted);font-size:12px;letter-spacing:.04em;margin:14px 0 0}
 .zoom{display:block;cursor:zoom-in}
@@ -136,6 +145,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
   <p>Every piece is made by hand and is one of a kind — when it's gone, it's gone.</p>
   <p>Buying more than one? Add pieces to your cart and pay once — one payment, one shipment.</p>
   <p>Made by hand in Virginia.</p>
+  <p><a href="returns.html">14-day returns</a> · <a href="privacy.html">Privacy</a></p>
   <p>Questions? <a href="mailto:bluemjewelry3@gmail.com">bluemjewelry3@gmail.com</a></p>
 </footer>
 <button type="button" class="cartpill" id="cart-open" aria-label="Open cart">Cart <b id="cart-count">0</b></button>
@@ -145,7 +155,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--li
     <div class="clist" id="cart-items"></div>
     <div class="cfoot">
       <div class="tot"><span>Subtotal</span><b id="cart-total">$0</b></div>
-      <p class="note">Shipping is chosen at checkout — $8 USPS Ground Advantage, or free local pickup in Kilmarnock. Sales tax is calculated at checkout.</p>
+      <p class="note">Shipping is chosen at checkout — $8 USPS Ground Advantage, or free local pickup in Kilmarnock. Sales tax is calculated at checkout. <a href="returns.html">14-day returns</a>.</p>
       <button type="button" class="co" id="cart-checkout">Checkout</button>
       <p class="cmsg" id="cart-msg" role="status"></p>
     </div>

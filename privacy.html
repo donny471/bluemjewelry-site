@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — BlueM Jewelry</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://bluemjewelry.com/privacy.html">
+<style>
+:root{--ink:#211d19;--muted:#6c6359;--gold:#82652f;--line:#e7e0d4;--bg:#faf8f4;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit}
+header{text-align:center;padding:48px 20px 26px}
+.brand{font-family:"Didot","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.34em;font-size:clamp(22px,4.4vw,34px);font-weight:400;margin:0 0 8px;text-indent:.34em}
+.sub{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.rule{width:44px;height:1px;background:var(--gold);margin:22px auto 0;opacity:.7}
+main{max-width:1080px;margin:0 auto;padding:18px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.photo{position:relative;background:#fff;border-bottom:1px solid var(--line)}
+.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.sold .photo img{filter:grayscale(1);opacity:.55}
+.badge{position:absolute;top:12px;left:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:2px}
+.sold .badge{background:#211d19;color:#fff;border-color:#211d19}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:24px;margin:0 0 2px;letter-spacing:.01em}
+.price{color:var(--gold);font-size:17px;letter-spacing:.04em;margin:0 0 10px}
+.ship{color:var(--muted);font-size:13px;margin:-6px 0 10px}
+.desc{color:var(--muted);font-size:14.5px;margin:0 0 18px;flex:1}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;padding:13px 16px;border-radius:2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--gold)}
+.soldnote{display:block;text-align:center;border:1px solid var(--line);color:var(--muted);padding:13px 16px;border-radius:2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+footer{text-align:center;padding:8px 20px 90px;color:var(--muted);font-size:13px}
+footer p{margin:4px 0}
+footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.home{text-decoration:none}
+main.text{display:block;max-width:640px}
+.text h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;margin:0 0 14px}
+.text h2{font-size:20px;margin:28px 0 6px}
+.text p,.text ul{margin:0 0 12px}
+.text ul{padding-left:20px}
+.text li{margin:0 0 8px}
+.text a{color:var(--gold)}
+.text .updated{color:var(--muted);font-size:13px;margin-top:30px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+.hint{color:var(--muted);font-size:12px;letter-spacing:.04em;margin:14px 0 0}
+.zoom{display:block;cursor:zoom-in}
+#viewer{border:none;padding:0;background:transparent;width:fit-content;max-width:none;margin:auto;max-height:96vh;color:var(--ink)}
+#viewer::backdrop{background:rgba(20,17,14,.82)}
+#viewer figure{margin:0 auto;background:#fff;border-radius:3px;overflow:hidden;width:min(92vw,600px)}
+#viewer .stage{display:flex;align-items:center;justify-content:center;height:min(64vh,calc(92vw*4/3));max-height:64vh;overflow:hidden;background:#fff;cursor:zoom-in}
+#viewer.zoomed .stage{display:block;overflow:auto;-webkit-overflow-scrolling:touch;cursor:zoom-out}
+#viewer img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;user-select:none;-webkit-user-drag:none}
+#viewer.zoomed img{width:240%;height:auto;max-width:none}
+#viewer figcaption{padding:11px 14px 13px;font-size:13px;color:var(--muted);display:block;text-align:left}
+#viewer #viewer-desc{display:block;margin-top:3px;font-size:13px;line-height:1.45}
+#viewer figcaption b{color:var(--ink);font-weight:500;letter-spacing:.02em}
+#viewer .tools{display:flex;gap:8px;margin-top:11px}
+#viewer button{background:none;border:1px solid var(--line);border-radius:2px;padding:9px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;flex:1 1 0}
+.btn.add{border:none;cursor:pointer;font-family:inherit;width:100%}
+.alt{display:block;width:100%;background:none;border:none;padding:10px 0 4px;text-align:center;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.alt[disabled]{opacity:.5;cursor:default}
+.buymsg{color:var(--ink);font-size:13px;line-height:1.45;text-align:center;margin:4px 0 0}
+.buymsg:empty{display:none}
+.alt:hover{color:var(--gold)}
+.cartpill{position:fixed;right:16px;bottom:16px;z-index:20;display:none;align-items:center;gap:9px;background:var(--ink);color:#fff;border:none;border-radius:999px;padding:13px 19px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(33,29,25,.22);font-family:inherit}
+.cartpill.on{display:inline-flex}
+.cartpill b{background:var(--gold);color:#fff;border-radius:999px;min-width:21px;height:21px;line-height:21px;text-align:center;font-size:11px;letter-spacing:0;font-weight:600}
+.cartpill.bump{animation:cbump .3s ease}
+@keyframes cbump{50%{transform:scale(1.12)}}
+.thanks{max-width:1080px;margin:0 auto;padding:0 20px}
+.thanks p{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 16px;margin:6px 0 0;font-size:14px;color:var(--ink)}
+#cart{border:none;padding:0;background:transparent;width:fit-content;max-width:none;margin:auto;max-height:94vh;color:var(--ink)}
+#cart::backdrop{background:rgba(20,17,14,.82)}
+#cart .panel{margin:0 auto;background:var(--bg);border-radius:3px;width:min(92vw,420px);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+#cart .chead{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);font-family:Georgia,"Times New Roman",serif;font-size:19px;flex:none}
+#cart .chead button{background:none;border:1px solid var(--line);border-radius:2px;padding:8px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;font-family:inherit}
+#cart .clist{overflow:auto;padding:4px 16px;flex:1 1 auto;min-height:56px;-webkit-overflow-scrolling:touch}
+#cart .ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#cart .ci:last-child{border-bottom:none}
+#cart .ci img{width:54px;height:72px;object-fit:cover;border:1px solid var(--line);background:#fff;flex:none}
+#cart .ci .cn{flex:1;font-size:15px}
+#cart .ci .cp{color:var(--gold);font-size:14px;margin:2px 0 0}
+#cart .ci .rem{background:none;border:none;padding:10px 4px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;cursor:pointer;flex:none;font-family:inherit}
+#cart .cempty{color:var(--muted);font-size:14px;padding:20px 0;text-align:center;margin:0}
+#cart .cfoot{border-top:1px solid var(--line);padding:14px 16px 16px;background:#fff;flex:none}
+#cart .tot{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin:0 0 4px}
+#cart .tot b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:21px}
+#cart .note{color:var(--muted);font-size:12px;line-height:1.45;margin:0 0 12px}
+#cart .co{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:none;border-radius:2px;padding:14px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+#cart .co:hover{background:var(--gold)}
+#cart .co[disabled]{opacity:.45;cursor:default}
+#cart .cmsg{color:var(--muted);font-size:12.5px;margin:10px 0 0;min-height:1em}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand"><a class="home" href="./">BLUEM JEWELRY</a></p>
+  <div class="rule"></div>
+</header>
+<main class="text">
+<h1>Privacy</h1>
+<p>We only collect what we need to get your jewelry to you.</p>
+<h2>What we collect</h2>
+<p>When you check out: your name, email, phone number, shipping address, any delivery note you write, and what you bought. If you email us, we have that email too.</p>
+<h2>Your card</h2>
+<p>Payment happens on Stripe's own checkout page. We never see or store your full card number. <a href="https://stripe.com/privacy" rel="noopener">Stripe's privacy policy</a></p>
+<h2>Who else sees it</h2>
+<p>We don't sell your information or use it for ads. We share it only with the services that help us run the shop: Stripe for payment, EasyPost and USPS for shipping labels and delivery, and the messaging and AI tools we use to manage orders. The companies that host this website may log basic technical details such as your IP address.</p>
+<h2>Cookies</h2>
+<p>This site has no ads and no tracking cookies. Your cart is saved in your own browser so it's still there when you come back.</p>
+<h2>Your choices</h2>
+<p>Email <a href="mailto:bluemjewelry3@gmail.com">bluemjewelry3@gmail.com</a> to see, correct or delete the information we have about you. We may need to keep some order records for taxes.</p>
+<p class="updated">Last updated December 29, 2026</p>
+</main>
+<footer>
+  <p><a href="./">Back to the shop</a></p>
+</footer>
+</body>
+</html>
