@@ -11,7 +11,7 @@
 <meta property="og:title" content="BlueM Jewelry — handmade, one of a kind">
 <meta property="og:description" content="Handmade one-of-a-kind jewelry by Julissa. Each piece is unique.">
 <meta property="og:url" content="https://bluemjewelry.com/">
-<meta property="og:image" content="https://bluemjewelry.com/photos/mona.jpg">
+<meta property="og:image" content="https://bluemjewelry.com/photos/clara.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#211d19;--muted:#6c6359;--gold:#82652f;--line:#e7e0d4;--bg:#faf8f4;--card:#fff}
@@ -172,6 +172,11 @@ main.text{display:block;max-width:640px}
 <div class="thanks" id="thanks" hidden><p>Thank you — your order is in. A receipt is on its way to your email, and we'll follow up about shipping or local pickup.</p></div>
 <main id="shop">
     <div class="grid" id="grid">
+      <article class="it" data-slug="clara" data-cat="earrings" data-price="18.0">
+        <a class="zoom" href="photos/clara.jpg"><img src="photos/clara.jpg" alt="Clara — Cream Bead &amp; Sparkle Drop Earrings" loading="lazy"></a>
+        <div class="row"><div class="t"><h2>Clara</h2><p class="price">$18</p></div><button type="button" class="plus add" data-slug="clara" aria-label="Add to cart: Clara">+</button></div>
+        <div class="info" hidden><p class="ship">+ $8 shipping · free local pickup in Kilmarnock</p><p class="desc">Three round, creamy beads sit above a slender strand of sparkle on each earring. One of a kind — only one made.</p><button type="button" class="btn add" data-slug="clara">Add to cart — $18</button><button type="button" class="alt buynow" data-slug="clara">or buy Clara now</button><p class="buymsg" role="status"></p></div>
+      </article>
       <article class="it" data-slug="mona" data-cat="earrings" data-price="20.0">
         <a class="zoom" href="photos/mona.jpg"><img src="photos/mona.jpg" alt="Mona — Baroque Pearl Drop Earrings" loading="lazy"></a>
         <div class="row"><div class="t"><h2>Mona</h2><p class="price">$20</p></div><button type="button" class="plus add" data-slug="mona" aria-label="Add to cart: Mona">+</button></div>
@@ -349,7 +354,7 @@ main.text{display:block;max-width:640px}
 </dialog>
 <script>
 (function(){
-  var DATA={"mona": {"name": "Mona", "price": 20.0, "photo": "photos/mona.jpg", "price_id": "price_1UsBkbAgCGlFQG2awOAlewdS"}, "iris": {"name": "Iris", "price": 20.0, "photo": "photos/iris.jpg", "price_id": "price_1UsBkSAgCGlFQG2aujuhFjBQ"}, "pearl": {"name": "Pearl", "price": 20.0, "photo": "photos/pearl.jpg", "price_id": "price_1Us2zaAgCGlFQG2abbp7EM3k"}, "jewel": {"name": "Jewel", "price": 20.0, "photo": "photos/jewel.jpg", "price_id": "price_1Us2zZAgCGlFQG2amDNq4ytm"}, "naomi": {"name": "Naomi", "price": 20.0, "photo": "photos/naomi.jpg", "price_id": "price_1Us7NwAgCGlFQG2a785TI1tH"}}, ENDPOINT="https://bluem-jewelry-cart.donny471.workers.dev/", KEY='bluemjewelry_cart_v1', LAST='bluemjewelry_checkout_v1', EMAIL="bluemjewelry3@gmail.com";
+  var DATA={"clara": {"name": "Clara", "price": 18.0, "photo": "photos/clara.jpg", "price_id": "price_1UsGAlAgCGlFQG2akLh9B4Ww"}, "mona": {"name": "Mona", "price": 20.0, "photo": "photos/mona.jpg", "price_id": "price_1UsBkbAgCGlFQG2awOAlewdS"}, "iris": {"name": "Iris", "price": 20.0, "photo": "photos/iris.jpg", "price_id": "price_1UsBkSAgCGlFQG2aujuhFjBQ"}, "pearl": {"name": "Pearl", "price": 20.0, "photo": "photos/pearl.jpg", "price_id": "price_1Us2zaAgCGlFQG2abbp7EM3k"}, "jewel": {"name": "Jewel", "price": 20.0, "photo": "photos/jewel.jpg", "price_id": "price_1Us2zZAgCGlFQG2amDNq4ytm"}, "naomi": {"name": "Naomi", "price": 20.0, "photo": "photos/naomi.jpg", "price_id": "price_1Us7NwAgCGlFQG2a785TI1tH"}}, ENDPOINT="https://bluem-jewelry-cart.donny471.workers.dev/", KEY='bluemjewelry_cart_v1', LAST='bluemjewelry_checkout_v1', EMAIL="bluemjewelry3@gmail.com";
   var d=document.getElementById('cart'), pill=document.getElementById('cart-open'), cnt=document.getElementById('cart-count'),
       list=document.getElementById('cart-items'), tot=document.getElementById('cart-total'), co=document.getElementById('cart-checkout'),
       msg=document.getElementById('cart-msg');
